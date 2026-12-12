@@ -3,7 +3,7 @@
   "url": "https://tjeon881-jpg.github.io/living-picks/",
   "disclosure": "이 페이지의 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
   "updated": "2026-12-13",
-  "note": "쿠팡 파트너스 승인 후 partner_link 에 실제 파트너스 링크를 넣고 index.html 의 해당 카드 href 도 같은 값으로 바꾼다.",
+  "note": "product_url 은 쿠팡 실제 상품 상세 페이지(비제휴 상태). 파트너스 승인 후 같은 상품의 link.coupang.com 링크를 partner_link 에 넣고 index.html 의 href 도 1:1로 교체한다. 이미지는 assets/img/ 에 커밋되어 있다.",
   "categories": [
     {
       "id": "kitchen",
@@ -11,26 +11,29 @@
       "items": [
         {
           "no": "K1",
-          "emoji": "🍳",
-          "name": "실리콘 조리도구 5종 세트",
+          "img": "assets/img/k1.jpg",
+          "card_title": "실리콘 조리도구 5종 세트",
+          "product_name": "STARPACK 실리콘 조리도구 5종 세트 (600도 내열 논스틱)",
           "why": "코팅팬이 긁히지 않아 팬 수명이 확 늘어납니다.",
-          "search": "실리콘 조리도구",
+          "product_url": "https://www.coupang.com/vp/products/9260540758",
           "partner_link": ""
         },
         {
           "no": "K2",
-          "emoji": "🥣",
-          "name": "접이식 채반 · 물빠짐 바구니",
+          "img": "assets/img/k2.jpg",
+          "card_title": "접이식 채반 · 물빠짐 바구니",
+          "product_name": "야채 접이식채반 세척 휴대용 바구니 실리콘 물빠짐",
           "why": "안 쓰면 납작하게 접혀서 싱크대 위가 비어요.",
-          "search": "접이식 채반",
+          "product_url": "https://www.coupang.com/vp/products/4864490896?itemId=19814006478&vendorItemId=90069184712",
           "partner_link": ""
         },
         {
           "no": "K3",
-          "emoji": "🫙",
-          "name": "실리콘 흡착 뚜껑",
+          "img": "assets/img/k3.jpg",
+          "card_title": "실리콘 흡착 뚜껑 3종 세트",
+          "product_name": "오프투온 다용도 만능 실리콘 뚜껑 3종 세트",
           "why": "남은 반찬·조리한 음식이 냉장고에서 덜 마릅니다.",
-          "search": "실리콘 뚜껑",
+          "product_url": "https://www.coupang.com/vp/products/8883054529",
           "partner_link": ""
         }
       ]
@@ -41,26 +44,29 @@
       "items": [
         {
           "no": "B1",
-          "emoji": "🚿",
-          "name": "흡착식 샤워기 거치대",
+          "img": "assets/img/b1.jpg",
+          "card_title": "흡착식 샤워기 거치대",
+          "product_name": "팀벌스 무타공 샤워기 거치대 흡착식 각도조절",
           "why": "못 안 박고 붙이는 것만으로 설치 끝, 높이도 자유롭게.",
-          "search": "흡착식 샤워기 거치대",
+          "product_url": "https://www.coupang.com/vp/products/8383339372?itemId=24674247591&vendorItemId=91758356867",
           "partner_link": ""
         },
         {
           "no": "B2",
-          "emoji": "🦶",
-          "name": "규조토 발매트",
+          "img": "assets/img/b2.jpg",
+          "card_title": "규조토 발매트",
+          "product_name": "코멧 홈 빨아쓰는 규조토 사각 발매트 40 x 60 cm",
           "why": "물기가 바로 흡수돼서 화장실 바닥이 젖지 않습니다.",
-          "search": "규조토 발매트",
+          "product_url": "https://www.coupang.com/vp/products/7493133884?itemId=19597430780&vendorItemId=86704666343",
           "partner_link": ""
         },
         {
           "no": "B3",
-          "emoji": "🌀",
-          "name": "실리콘 배수구 트랩",
+          "img": "assets/img/b3.jpg",
+          "card_title": "배수구 머리카락 트랩",
+          "product_name": "하수구 트랩 1+1 욕실 배수구 덮개 실리콘 머리카락 차단",
           "why": "머리카락이 한 번에 걸러져 배수구 뚫을 일이 줄어요.",
-          "search": "배수구 머리카락 트랩",
+          "product_url": "https://www.coupang.com/vp/products/9365771449",
           "partner_link": ""
         }
       ]
@@ -71,26 +77,29 @@
       "items": [
         {
           "no": "S1",
-          "emoji": "📦",
-          "name": "접이식 수납 박스",
-          "why": "계절 이불·옷을 넣어두고 안 쓸 땐 접어서 보관.",
-          "search": "접이식 수납 박스",
+          "img": "assets/img/s1.jpg",
+          "card_title": "접이식 옷장형 수납함",
+          "product_name": "채움홈 대형 접이식 리빙박스 수납 정리 옷장형",
+          "why": "계절 이불·옷을 넣어두고, 안 쓸 땐 접어서 세워둡니다.",
+          "product_url": "https://www.coupang.com/vp/products/9331596681",
           "partner_link": ""
         },
         {
           "no": "S2",
-          "emoji": "🚪",
-          "name": "문걸이 후크",
+          "img": "assets/img/s2.jpg",
+          "card_title": "문걸이 후크",
+          "product_name": "화영언니 다용도 도어 행거 후크 문걸이",
           "why": "문 뒤 남는 공간이 옷·가방 자리로 바뀝니다.",
-          "search": "문걸이 후크",
+          "product_url": "https://www.coupang.com/vp/products/8205145124?itemId=23532904948&vendorItemId=90559182707",
           "partner_link": ""
         },
         {
           "no": "S3",
-          "emoji": "🧺",
-          "name": "서랍 정리 트레이",
+          "img": "assets/img/s3.jpg",
+          "card_title": "서랍 정리 트레이",
+          "product_name": "일상의힘 길이조절 칸막이 다용도 서랍 정리함 트레이",
           "why": "칸이 나뉘면 양말·속옷 찾는 시간이 사라집니다.",
-          "search": "서랍 정리 트레이",
+          "product_url": "https://www.coupang.com/vp/products/9328149279",
           "partner_link": ""
         }
       ]
