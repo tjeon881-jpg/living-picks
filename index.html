@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>살림픽 · 생활꿀템 큐레이션</title>
-<meta name="description" content="주방·욕실·수납, 매일 쓰는 살림템만 골라 소개하는 생활꿀템 큐레이션 페이지입니다. 카테고리별로 매주 업데이트합니다.">
+<meta name="description" content="주방·욕실·수납, 매일 쓰는 살림템만 골라 소개하는 생활꿀템 큐레이션 페이지입니다. 재고·품질 확인 후 상품을 순차 오픈합니다.">
 <meta name="theme-color" content="#faf7f2">
 <meta property="og:type" content="website">
 <meta property="og:title" content="살림픽 · 생활꿀템 큐레이션">
-<meta property="og:description" content="주방·욕실·수납, 매일 쓰는 살림템만 골라 소개합니다.">
+<meta property="og:description" content="주방·욕실·수납, 매일 쓰는 살림템만 골라 소개합니다. 재고·품질 확인 후 순차 오픈 예정.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff6b35'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' font-family='sans-serif' fill='%23fff'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
 <style>
   :root{
@@ -37,7 +37,7 @@
   .disclosure b{color:#a2601f}
 
   /* ── 헤더 ── */
-  header.hero{padding:26px 20px 18px}
+  header.hero{padding:26px 20px 16px}
   .badge{
     display:inline-block; font-size:11px; font-weight:700; letter-spacing:.02em;
     color:var(--accent); background:var(--accent-soft);
@@ -47,47 +47,46 @@
   h1 span{color:var(--accent)}
   .sub{margin:0; color:var(--ink-soft); font-size:13.5px; letter-spacing:-.01em}
 
-  /* ── 카테고리 칩 ── */
-  nav.chips{display:flex; gap:8px; padding:4px 20px 16px; overflow-x:auto; scrollbar-width:none}
-  nav.chips::-webkit-scrollbar{display:none}
-  nav.chips a{
-    flex:0 0 auto; font-size:12.5px; font-weight:600; color:var(--ink-soft);
-    background:#fff; border:1px solid var(--line); border-radius:999px;
-    padding:7px 14px;
+  /* ── 상태 배너 ── */
+  .status{
+    display:flex; align-items:center; gap:9px;
+    margin:6px 20px 4px; padding:12px 14px;
+    background:#fff; border:1px solid var(--line); border-radius:12px;
+    font-size:12.5px; font-weight:600; color:#3f4753; letter-spacing:-.01em;
   }
-  nav.chips a.on{color:#fff; background:var(--ink); border-color:var(--ink)}
+  .status .dot{
+    flex:0 0 8px; width:8px; height:8px; border-radius:50%;
+    background:#f0a13a; box-shadow:0 0 0 4px #fdf1e0;
+  }
 
-  /* ── 섹션 ── */
-  section.cat{padding:6px 20px 4px}
-  .cat-head{display:flex; align-items:baseline; gap:8px; margin:18px 0 10px}
-  .cat-head h2{margin:0; font-size:17px; letter-spacing:-.02em; font-weight:800}
-  .cat-head em{font-style:normal; font-size:11.5px; color:#a8a29a}
-
-  /* ── 상품 카드 ── */
-  .item{
-    display:flex; gap:13px; align-items:center;
+  /* ── 카테고리 카드 ── */
+  main{padding:14px 20px 0}
+  .grid{display:flex; flex-direction:column; gap:10px}
+  .cat-card{
+    position:relative;
     background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
-    padding:12px; margin-bottom:10px;
+    padding:16px 16px 14px;
     box-shadow:0 1px 2px rgba(31,35,40,.03);
-    transition:transform .12s ease, box-shadow .12s ease;
   }
-  .item:active{transform:scale(.985); box-shadow:0 0 0 rgba(0,0,0,0)}
-  .thumb{
-    flex:0 0 78px; width:78px; height:78px; border-radius:12px;
-    object-fit:cover; background:#f4efe7; border:1px solid #f0ebe3;
-    display:block;
+  .cat-top{display:flex; align-items:center; gap:10px}
+  .cat-no{
+    flex:0 0 auto; width:34px; height:34px; border-radius:10px;
+    background:var(--accent-soft); color:var(--accent);
+    display:flex; align-items:center; justify-content:center;
+    font-size:12px; font-weight:800; letter-spacing:.02em;
   }
-  .item-body{flex:1 1 auto; min-width:0}
-  .item-body h3{margin:0 0 3px; font-size:14.5px; font-weight:700; letter-spacing:-.02em}
-  .item-body p{margin:0; font-size:12.5px; color:var(--ink-soft); letter-spacing:-.01em}
-  .cta{
-    display:inline-block; margin-top:8px; font-size:12px; font-weight:700; color:var(--accent);
+  .cat-card h2{margin:0; font-size:16.5px; font-weight:800; letter-spacing:-.02em}
+  .cat-card p{margin:8px 0 0; font-size:12.5px; color:var(--ink-soft); letter-spacing:-.01em}
+  .tag{
+    display:inline-block; margin-top:11px;
+    font-size:11px; font-weight:700; color:#95642a; background:#fdf4e7;
+    border:1px solid #f3e5cf; border-radius:999px; padding:4px 9px;
   }
-  .cta::after{content:" →"}
+  .cat-card.is-soon{background:#fffdfa}
 
   /* ── 안내 ── */
   .about{
-    margin:26px 20px 0; padding:16px; border-radius:var(--radius);
+    margin:22px 20px 0; padding:16px; border-radius:var(--radius);
     background:#fff; border:1px solid var(--line);
   }
   .about h2{margin:0 0 8px; font-size:13.5px; font-weight:800; letter-spacing:-.02em}
@@ -110,129 +109,58 @@
 </div>
 
 <header class="hero">
-  <span class="badge">생활꿀템 큐레이션</span>
-  <h1>살림이 <span>5분</span> 편해지는<br>물건들만 모았습니다</h1>
-  <p class="sub">직접 써보고 남은 것만, 주방 · 욕실 · 수납 카테고리별로 매주 업데이트합니다.</p>
+  <span class="badge">오픈 준비 중</span>
+  <h1>살림이 <span>5분</span> 편해지는<br>물건들만 모읍니다</h1>
+  <p class="sub">주방 · 욕실 · 수납, 매일 쓰는 살림템만 골라 하나씩 소개합니다.</p>
 </header>
 
-<nav class="chips" aria-label="카테고리">
-  <a class="on" href="#kitchen">주방</a>
-  <a href="#bath">욕실</a>
-  <a href="#store">수납</a>
-</nav>
+<div class="status" role="status">
+  <span class="dot" aria-hidden="true"></span>
+  <span>생활꿀템 큐레이션 · 재고·품질 확인 후 순차 오픈 예정</span>
+</div>
 
 <main>
+  <div class="grid">
 
-  <!-- ══════════ 주방 ══════════ -->
-  <section class="cat kitchen" id="kitchen">
-    <div class="cat-head"><h2>주방</h2><em>설거지·조리 시간을 줄여주는 것들</em></div>
-
-    <!--
-      [링크·이미지 교체 방법]
-      · 지금 href 는 쿠팡 실제 상품 상세 페이지입니다. 파트너스 승인 후 같은 상품의
-        link.coupang.com 링크로 1:1 교체하고 data-partner="live" 로 바꾸세요.
-      · 상품 이미지는 assets/img/{k1..s3}.jpg 이고, 상품을 바꾸면 그 파일도 같이 바꿉니다.
-    -->
-    <a class="item" href="https://www.coupang.com/vp/products/9260540758" target="_blank" rel="noopener sponsored" data-partner="">
-      <img class="thumb" src="assets/img/k1.jpg" alt="STARPACK 실리콘 조리도구 5종 세트" width="78" height="78" loading="lazy" decoding="async">
-      <div class="item-body">
-        <h3>실리콘 조리도구 5종 세트</h3>
-        <p>코팅팬이 긁히지 않아 팬 수명이 확 늘어납니다.</p>
-        <span class="cta">쿠팡에서 보기</span>
+    <!-- 주방 -->
+    <article class="cat-card is-soon" id="kitchen">
+      <div class="cat-top">
+        <span class="cat-no" aria-hidden="true">01</span>
+        <h2>주방</h2>
       </div>
-    </a>
+      <p>설거지·조리 시간을 줄여주는 것들</p>
+      <span class="tag">준비 중</span>
+    </article>
 
-    <a class="item" href="https://www.coupang.com/vp/products/4864490896?itemId=19814006478&amp;vendorItemId=90069184712" target="_blank" rel="noopener sponsored" data-partner="">
-      <img class="thumb" src="assets/img/k2.jpg" alt="접이식 채반 물빠짐 바구니" width="78" height="78" loading="lazy" decoding="async">
-      <div class="item-body">
-        <h3>접이식 채반 · 물빠짐 바구니</h3>
-        <p>안 쓰면 납작하게 접혀서 싱크대 위가 비어요.</p>
-        <span class="cta">쿠팡에서 보기</span>
+    <!-- 욕실 -->
+    <article class="cat-card is-soon" id="bath">
+      <div class="cat-top">
+        <span class="cat-no" aria-hidden="true">02</span>
+        <h2>욕실</h2>
       </div>
-    </a>
+      <p>청소 횟수를 줄여주는 것들</p>
+      <span class="tag">준비 중</span>
+    </article>
 
-    <a class="item" href="https://www.coupang.com/vp/products/8883054529" target="_blank" rel="noopener sponsored" data-partner="">
-      <img class="thumb" src="assets/img/k3.jpg" alt="다용도 만능 실리콘 흡착 뚜껑 3종 세트" width="78" height="78" loading="lazy" decoding="async">
-      <div class="item-body">
-        <h3>실리콘 흡착 뚜껑 3종 세트</h3>
-        <p>남은 반찬·조리한 음식이 냉장고에서 덜 마릅니다.</p>
-        <span class="cta">쿠팡에서 보기</span>
+    <!-- 수납 -->
+    <article class="cat-card is-soon" id="store">
+      <div class="cat-top">
+        <span class="cat-no" aria-hidden="true">03</span>
+        <h2>수납</h2>
       </div>
-    </a>
-  </section>
+      <p>좁은 집을 넓게 쓰는 것들</p>
+      <span class="tag">준비 중</span>
+    </article>
 
-  <!-- ══════════ 욕실 ══════════ -->
-  <section class="cat bath" id="bath">
-    <div class="cat-head"><h2>욕실</h2><em>청소 횟수를 줄여주는 것들</em></div>
-
-    <a class="item" href="https://www.coupang.com/vp/products/8383339372?itemId=24674247591&amp;vendorItemId=91758356867" target="_blank" rel="noopener sponsored" data-partner="">
-      <img class="thumb" src="assets/img/b1.jpg" alt="무타공 흡착식 샤워기 거치대" width="78" height="78" loading="lazy" decoding="async">
-      <div class="item-body">
-        <h3>흡착식 샤워기 거치대</h3>
-        <p>못 안 박고 붙이는 것만으로 설치 끝, 높이도 자유롭게.</p>
-        <span class="cta">쿠팡에서 보기</span>
-      </div>
-    </a>
-
-    <a class="item" href="https://www.coupang.com/vp/products/7493133884?itemId=19597430780&amp;vendorItemId=86704666343" target="_blank" rel="noopener sponsored" data-partner="">
-      <img class="thumb" src="assets/img/b2.jpg" alt="코멧 홈 빨아쓰는 규조토 사각 발매트" width="78" height="78" loading="lazy" decoding="async">
-      <div class="item-body">
-        <h3>규조토 발매트</h3>
-        <p>물기가 바로 흡수돼서 화장실 바닥이 젖지 않습니다.</p>
-        <span class="cta">쿠팡에서 보기</span>
-      </div>
-    </a>
-
-    <a class="item" href="https://www.coupang.com/vp/products/9365771449" target="_blank" rel="noopener sponsored" data-partner="">
-      <img class="thumb" src="assets/img/b3.jpg" alt="욕실 배수구 머리카락 차단 트랩" width="78" height="78" loading="lazy" decoding="async">
-      <div class="item-body">
-        <h3>배수구 머리카락 트랩</h3>
-        <p>머리카락이 한 번에 걸러져 배수구 뚫을 일이 줄어요.</p>
-        <span class="cta">쿠팡에서 보기</span>
-      </div>
-    </a>
-  </section>
-
-  <!-- ══════════ 수납 ══════════ -->
-  <section class="cat store" id="store">
-    <div class="cat-head"><h2>수납</h2><em>좁은 집을 넓게 쓰는 것들</em></div>
-
-    <a class="item" href="https://www.coupang.com/vp/products/9331596681" target="_blank" rel="noopener sponsored" data-partner="">
-      <img class="thumb" src="assets/img/s1.jpg" alt="접이식 옷장형 리빙박스 수납함" width="78" height="78" loading="lazy" decoding="async">
-      <div class="item-body">
-        <h3>접이식 옷장형 수납함</h3>
-        <p>계절 이불·옷을 넣어두고, 안 쓸 땐 접어서 세워둡니다.</p>
-        <span class="cta">쿠팡에서 보기</span>
-      </div>
-    </a>
-
-    <a class="item" href="https://www.coupang.com/vp/products/8205145124?itemId=23532904948&amp;vendorItemId=90559182707" target="_blank" rel="noopener sponsored" data-partner="">
-      <img class="thumb" src="assets/img/s2.jpg" alt="무타공 도어 행거 후크" width="78" height="78" loading="lazy" decoding="async">
-      <div class="item-body">
-        <h3>문걸이 후크</h3>
-        <p>문 뒤 남는 공간이 옷·가방 자리로 바뀝니다.</p>
-        <span class="cta">쿠팡에서 보기</span>
-      </div>
-    </a>
-
-    <a class="item" href="https://www.coupang.com/vp/products/9328149279" target="_blank" rel="noopener sponsored" data-partner="">
-      <img class="thumb" src="assets/img/s3.jpg" alt="길이조절 서랍 정리 칸막이 트레이" width="78" height="78" loading="lazy" decoding="async">
-      <div class="item-body">
-        <h3>서랍 정리 트레이</h3>
-        <p>칸이 나뉘면 양말·속옷 찾는 시간이 사라집니다.</p>
-        <span class="cta">쿠팡에서 보기</span>
-      </div>
-    </a>
-  </section>
-
+  </div>
 </main>
 
 <section class="about">
   <h2>이 페이지는 이렇게 운영됩니다</h2>
+  <p><strong>오픈 순서</strong> · 상품마다 판매 페이지의 재고·가격·구성을 직접 확인한 뒤, 확인이 끝난 것부터 하나씩 링크를 열어둡니다. 확인 전 상품은 이 페이지에 올리지 않습니다.</p>
   <p><strong>광고 표기</strong> · 이 페이지의 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 구매 가격은 동일하며, 수수료는 쿠팡이 지급합니다.</p>
   <p><strong>고르는 기준</strong> · 리뷰 수와 실제 사용 후기를 비교해, 살림에서 반복되는 불편을 줄여주는 물건만 소개합니다. 협찬 여부와 관계없이 순서를 정합니다.</p>
   <p><strong>가격·재고</strong> · 표시된 정보는 작성 시점 기준이며, 쿠팡의 가격·배송·재고는 수시로 바뀔 수 있습니다. 결제 전 상품 페이지에서 확인해 주세요.</p>
-  <p><strong>이미지</strong> · 상품 사진은 각 판매처(쿠팡)가 제공한 상품 이미지이며, 실제 상품과 색상·구성이 다를 수 있습니다.</p>
 </section>
 
 <footer>

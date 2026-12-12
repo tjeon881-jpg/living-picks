@@ -1,16 +1,20 @@
 {
   "site": "살림픽 · 생활꿀템 큐레이션",
   "url": "https://tjeon881-jpg.github.io/living-picks/",
+  "status": "coming_soon",
+  "page_state": "페이지에는 상품 링크를 노출하지 않고 '재고·품질 확인 후 순차 오픈 예정' 상태만 표시한다. 아래 상품은 확인 대기 데이터로만 보관한다.",
   "disclosure": "이 페이지의 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
   "updated": "2026-12-13",
-  "note": "product_url 은 쿠팡 실제 상품 상세 페이지(비제휴 상태). 파트너스 승인 후 같은 상품의 link.coupang.com 링크를 partner_link 에 넣고 index.html 의 href 도 1:1로 교체한다. 이미지는 assets/img/ 에 커밋되어 있다.",
+  "note": "product_url 은 쿠팡 실제 상품 상세 페이지(비제휴 상태, 미검증). 파트너스 승인 + 상품별 재고·가격 확인 후, 같은 상품의 link.coupang.com 링크를 partner_link 에 넣고 해당 카드만 index.html 에 되살린다. 한 번에 9개를 올리지 않고 1개씩 확인·오픈한다. 이미지는 assets/img/ 에 보관되어 있다.",
   "categories": [
     {
       "id": "kitchen",
       "name": "주방",
+      "tagline": "설거지·조리 시간을 줄여주는 것들",
       "items": [
         {
           "no": "K1",
+          "status": "pending_verification",
           "img": "assets/img/k1.jpg",
           "card_title": "실리콘 조리도구 5종 세트",
           "product_name": "STARPACK 실리콘 조리도구 5종 세트 (600도 내열 논스틱)",
@@ -20,6 +24,7 @@
         },
         {
           "no": "K2",
+          "status": "pending_verification",
           "img": "assets/img/k2.jpg",
           "card_title": "접이식 채반 · 물빠짐 바구니",
           "product_name": "야채 접이식채반 세척 휴대용 바구니 실리콘 물빠짐",
@@ -29,6 +34,7 @@
         },
         {
           "no": "K3",
+          "status": "pending_verification",
           "img": "assets/img/k3.jpg",
           "card_title": "실리콘 흡착 뚜껑 3종 세트",
           "product_name": "오프투온 다용도 만능 실리콘 뚜껑 3종 세트",
@@ -41,9 +47,11 @@
     {
       "id": "bath",
       "name": "욕실",
+      "tagline": "청소 횟수를 줄여주는 것들",
       "items": [
         {
           "no": "B1",
+          "status": "pending_verification",
           "img": "assets/img/b1.jpg",
           "card_title": "흡착식 샤워기 거치대",
           "product_name": "팀벌스 무타공 샤워기 거치대 흡착식 각도조절",
@@ -53,6 +61,7 @@
         },
         {
           "no": "B2",
+          "status": "pending_verification",
           "img": "assets/img/b2.jpg",
           "card_title": "규조토 발매트",
           "product_name": "코멧 홈 빨아쓰는 규조토 사각 발매트 40 x 60 cm",
@@ -62,6 +71,7 @@
         },
         {
           "no": "B3",
+          "status": "pending_verification",
           "img": "assets/img/b3.jpg",
           "card_title": "배수구 머리카락 트랩",
           "product_name": "하수구 트랩 1+1 욕실 배수구 덮개 실리콘 머리카락 차단",
@@ -74,9 +84,11 @@
     {
       "id": "store",
       "name": "수납",
+      "tagline": "좁은 집을 넓게 쓰는 것들",
       "items": [
         {
           "no": "S1",
+          "status": "pending_verification",
           "img": "assets/img/s1.jpg",
           "card_title": "접이식 옷장형 수납함",
           "product_name": "채움홈 대형 접이식 리빙박스 수납 정리 옷장형",
@@ -86,6 +98,7 @@
         },
         {
           "no": "S2",
+          "status": "pending_verification",
           "img": "assets/img/s2.jpg",
           "card_title": "문걸이 후크",
           "product_name": "화영언니 다용도 도어 행거 후크 문걸이",
@@ -95,6 +108,7 @@
         },
         {
           "no": "S3",
+          "status": "pending_verification",
           "img": "assets/img/s3.jpg",
           "card_title": "서랍 정리 트레이",
           "product_name": "일상의힘 길이조절 칸막이 다용도 서랍 정리함 트레이",
