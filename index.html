@@ -3,69 +3,125 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>살림픽 · 생활꿀템 큐레이션</title>
-<meta name="description" content="주방·욕실·수납, 매일 쓰는 살림템만 골라 소개하는 생활꿀템 큐레이션 페이지입니다. 재고·품질 확인 후 상품을 순차 오픈합니다.">
-<meta name="theme-color" content="#faf7f2">
+<title>살림픽 · 생활꿀템 큐레이션 | 주방·욕실·수납 살림템</title>
+<meta name="description" content="주방·욕실·수납, 매일 쓰는 살림템만 골라 소개하는 생활꿀템 큐레이션입니다. 판매 페이지에서 재고·가격을 직접 확인한 상품만 순차 오픈합니다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://tjeon881-jpg.github.io/living-picks/">
+<meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17181a" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="살림픽">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://tjeon881-jpg.github.io/living-picks/">
 <meta property="og:title" content="살림픽 · 생활꿀템 큐레이션">
-<meta property="og:description" content="주방·욕실·수납, 매일 쓰는 살림템만 골라 소개합니다. 재고·품질 확인 후 순차 오픈 예정.">
+<meta property="og:description" content="주방·욕실·수납, 매일 쓰는 살림템만 골라 소개합니다. 확인한 상품만 순차 오픈.">
+<meta property="og:image" content="https://tjeon881-jpg.github.io/living-picks/assets/og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="살림픽 — 살림이 5분 편해지는 물건들">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="살림픽 · 생활꿀템 큐레이션">
+<meta name="twitter:description" content="주방·욕실·수납, 확인한 살림템만 순차 오픈.">
+<meta name="twitter:image" content="https://tjeon881-jpg.github.io/living-picks/assets/og-1200x630.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff6b35'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' font-family='sans-serif' fill='%23fff'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="assets/og-1200x630.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://tjeon881-jpg.github.io/living-picks/#website",
+      "url": "https://tjeon881-jpg.github.io/living-picks/",
+      "name": "살림픽 · 생활꿀템 큐레이션",
+      "inLanguage": "ko-KR",
+      "description": "주방·욕실·수납, 매일 쓰는 살림템만 골라 소개하는 생활꿀템 큐레이션.",
+      "publisher": { "@id": "https://tjeon881-jpg.github.io/living-picks/#org" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://tjeon881-jpg.github.io/living-picks/#org",
+      "name": "살림픽",
+      "url": "https://tjeon881-jpg.github.io/living-picks/",
+      "email": "cutbundle.studio@gmail.com",
+      "logo": "https://tjeon881-jpg.github.io/living-picks/assets/og-1200x630.png"
+    }
+  ]
+}
+</script>
 <style>
   :root{
     --bg:#faf7f2; --card:#ffffff; --ink:#1f2328; --ink-soft:#5f6470;
     --line:#e8e2d8; --accent:#ff6b35; --accent-soft:#fff1ea;
-    --radius:16px;
+    --chip:#fdf4e7; --chip-ink:#95642a; --chip-line:#f3e5cf;
+    --radius:16px; --maxw:560px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#17181a; --card:#212327; --ink:#f2f0ec; --ink-soft:#b9bcc4;
+      --line:#33363c; --accent:#ff8a5c; --accent-soft:#33241d;
+      --chip:#2c2620; --chip-ink:#e8c79b; --chip-line:#3d352b;
+    }
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0}
+  html{-webkit-text-size-adjust:100%}
   body{
     background:var(--bg); color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
-    line-height:1.55; -webkit-font-smoothing:antialiased;
-    max-width:520px; margin:0 auto; padding-bottom:40px;
-    word-break:keep-all;
+    font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;
+    max-width:var(--maxw); margin:0 auto;
+    padding-bottom:calc(40px + env(safe-area-inset-bottom));
+    word-break:keep-all; overflow-wrap:anywhere;
   }
   a{color:inherit;text-decoration:none}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
 
   /* ── 공정위 대가성 표기 (최상단 고정, 스크롤 전 노출) ── */
   .disclosure{
     position:sticky; top:0; z-index:20;
-    background:#fff8ef; border-bottom:1px solid #f0e2cf;
-    color:#6b5637; font-size:11.5px; line-height:1.45;
-    padding:9px 16px; text-align:center; letter-spacing:-.01em;
+    background:var(--accent-soft); border-bottom:1px solid var(--chip-line);
+    color:var(--chip-ink); font-size:12.5px; line-height:1.45;
+    padding: max(10px, env(safe-area-inset-top)) 16px 10px; text-align:center; letter-spacing:-.01em;
   }
-  .disclosure b{color:#a2601f}
+  .disclosure b{color:var(--accent)}
 
   /* ── 헤더 ── */
-  header.hero{padding:26px 20px 16px}
+  header.hero{padding:26px 20px 12px}
   .badge{
-    display:inline-block; font-size:11px; font-weight:700; letter-spacing:.02em;
+    display:inline-block; font-size:12px; font-weight:700; letter-spacing:.02em;
     color:var(--accent); background:var(--accent-soft);
-    padding:5px 10px; border-radius:999px;
+    padding:5px 11px; border-radius:999px;
   }
-  h1{margin:14px 0 10px; font-size:27px; line-height:1.3; letter-spacing:-.03em; font-weight:800}
+  h1{margin:14px 0 10px; font-size:clamp(24px,7vw,30px); line-height:1.28; letter-spacing:-.03em; font-weight:800}
   h1 span{color:var(--accent)}
-  .sub{margin:0; color:var(--ink-soft); font-size:13.5px; letter-spacing:-.01em}
+  .sub{margin:0; color:var(--ink-soft); font-size:14px; letter-spacing:-.01em}
 
   /* ── 상태 배너 ── */
   .status{
     display:flex; align-items:center; gap:9px;
-    margin:6px 20px 4px; padding:12px 14px;
-    background:#fff; border:1px solid var(--line); border-radius:12px;
-    font-size:12.5px; font-weight:600; color:#3f4753; letter-spacing:-.01em;
+    margin:8px 20px 4px; padding:12px 14px;
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    font-size:13px; font-weight:600; color:var(--ink); letter-spacing:-.01em;
   }
   .status .dot{
     flex:0 0 8px; width:8px; height:8px; border-radius:50%;
-    background:#f0a13a; box-shadow:0 0 0 4px #fdf1e0;
+    background:#f0a13a; box-shadow:0 0 0 4px rgba(240,161,58,.18);
   }
 
   /* ── 카테고리 카드 ── */
-  main{padding:14px 20px 0}
-  .grid{display:flex; flex-direction:column; gap:10px}
+  main{padding:14px 20px 0; display:block}
+  .grid{display:grid; grid-template-columns:1fr; gap:10px}
+  @media (min-width:720px){
+    :root{--maxw:760px}
+    .grid{grid-template-columns:1fr 1fr}
+    .grid > :first-child{grid-column:1 / -1}
+  }
   .cat-card{
-    position:relative;
+    position:relative; content-visibility:auto; contain-intrinsic-size:auto 150px;
     background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
-    padding:16px 16px 14px;
+    padding:16px 16px 15px;
     box-shadow:0 1px 2px rgba(31,35,40,.03);
   }
   .cat-top{display:flex; align-items:center; gap:10px}
@@ -73,39 +129,55 @@
     flex:0 0 auto; width:34px; height:34px; border-radius:10px;
     background:var(--accent-soft); color:var(--accent);
     display:flex; align-items:center; justify-content:center;
-    font-size:12px; font-weight:800; letter-spacing:.02em;
+    font-size:12.5px; font-weight:800; letter-spacing:.02em;
   }
-  .cat-card h2{margin:0; font-size:16.5px; font-weight:800; letter-spacing:-.02em}
-  .cat-card p{margin:8px 0 0; font-size:12.5px; color:var(--ink-soft); letter-spacing:-.01em}
+  .cat-card h2{margin:0; font-size:17px; font-weight:800; letter-spacing:-.02em}
+  .cat-card p{margin:8px 0 0; font-size:13.5px; color:var(--ink-soft); letter-spacing:-.01em}
   .tag{
     display:inline-block; margin-top:11px;
-    font-size:11px; font-weight:700; color:#95642a; background:#fdf4e7;
-    border:1px solid #f3e5cf; border-radius:999px; padding:4px 9px;
+    font-size:12px; font-weight:700; color:var(--chip-ink); background:var(--chip);
+    border:1px solid var(--chip-line); border-radius:999px; padding:4px 10px;
   }
-  .cat-card.is-soon{background:#fffdfa}
+  .cat-card.is-soon{background:var(--card)}
+  /* 상품 링크가 열릴 때 쓰는 카드 (한 번에 1개씩) */
+  .item{display:flex; gap:12px; align-items:flex-start; margin-top:14px; padding-top:14px; border-top:1px dashed var(--line)}
+  .item img{width:84px; height:84px; border-radius:12px; object-fit:cover; flex:0 0 auto; background:var(--chip)}
+  .item .name{margin:0; font-size:14.5px; font-weight:700; letter-spacing:-.02em}
+  .item .why{margin:4px 0 0; font-size:12.5px; color:var(--ink-soft)}
+  .item .go{
+    display:inline-block; margin-top:8px; padding:8px 14px; border-radius:999px;
+    background:var(--accent); color:#fff; font-size:13px; font-weight:800;
+  }
+  .ad-label{
+    display:inline-block; margin-left:6px; font-size:11.5px; font-weight:800;
+    color:var(--chip-ink); background:var(--chip); border:1px solid var(--chip-line);
+    border-radius:6px; padding:1px 6px; vertical-align:2px;
+  }
 
   /* ── 안내 ── */
   .about{
     margin:22px 20px 0; padding:16px; border-radius:var(--radius);
-    background:#fff; border:1px solid var(--line);
+    background:var(--card); border:1px solid var(--line);
+    content-visibility:auto; contain-intrinsic-size:auto 320px;
   }
-  .about h2{margin:0 0 8px; font-size:13.5px; font-weight:800; letter-spacing:-.02em}
-  .about p{margin:0 0 8px; font-size:12px; color:var(--ink-soft); line-height:1.65; letter-spacing:-.01em}
+  .about h2{margin:0 0 8px; font-size:14px; font-weight:800; letter-spacing:-.02em}
+  .about p{margin:0 0 9px; font-size:12.5px; color:var(--ink-soft); line-height:1.7; letter-spacing:-.01em}
   .about p:last-child{margin-bottom:0}
   .about strong{color:var(--ink); font-weight:700}
 
   footer{
     margin:22px 20px 0; padding-top:16px; border-top:1px solid var(--line);
-    font-size:11.5px; color:#a8a29a; line-height:1.7; letter-spacing:-.01em;
+    font-size:12px; color:var(--ink-soft); line-height:1.8; letter-spacing:-.01em; opacity:.85;
   }
-  footer a{border-bottom:1px solid #e2dcd2}
+  footer a{border-bottom:1px solid var(--line)}
+  @media (prefers-reduced-motion: reduce){ *{animation:none !important; transition:none !important} }
 </style>
 </head>
 <body>
 
 <!-- ⚠️ 공정위(공정거래위원회) 대가성 표기 — 삭제 금지, 최상단 유지 -->
 <div class="disclosure" role="note">
-  <b>안내</b> · 이 페이지의 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+  <b>광고 안내</b> · 이 페이지의 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
 </div>
 
 <header class="hero">
@@ -123,30 +195,30 @@
   <div class="grid">
 
     <!-- 주방 -->
-    <article class="cat-card is-soon" id="kitchen">
+    <article class="cat-card is-soon" id="kitchen" aria-labelledby="kitchen-t">
       <div class="cat-top">
         <span class="cat-no" aria-hidden="true">01</span>
-        <h2>주방</h2>
+        <h2 id="kitchen-t">주방</h2>
       </div>
       <p>설거지·조리 시간을 줄여주는 것들</p>
       <span class="tag">준비 중</span>
     </article>
 
     <!-- 욕실 -->
-    <article class="cat-card is-soon" id="bath">
+    <article class="cat-card is-soon" id="bath" aria-labelledby="bath-t">
       <div class="cat-top">
         <span class="cat-no" aria-hidden="true">02</span>
-        <h2>욕실</h2>
+        <h2 id="bath-t">욕실</h2>
       </div>
       <p>청소 횟수를 줄여주는 것들</p>
       <span class="tag">준비 중</span>
     </article>
 
     <!-- 수납 -->
-    <article class="cat-card is-soon" id="store">
+    <article class="cat-card is-soon" id="store" aria-labelledby="store-t">
       <div class="cat-top">
         <span class="cat-no" aria-hidden="true">03</span>
-        <h2>수납</h2>
+        <h2 id="store-t">수납</h2>
       </div>
       <p>좁은 집을 넓게 쓰는 것들</p>
       <span class="tag">준비 중</span>
@@ -155,12 +227,13 @@
   </div>
 </main>
 
-<section class="about">
-  <h2>이 페이지는 이렇게 운영됩니다</h2>
+<section class="about" aria-labelledby="about-t">
+  <h2 id="about-t">이 페이지는 이렇게 운영됩니다</h2>
   <p><strong>오픈 순서</strong> · 상품마다 판매 페이지의 재고·가격·구성을 직접 확인한 뒤, 확인이 끝난 것부터 하나씩 링크를 열어둡니다. 확인 전 상품은 이 페이지에 올리지 않습니다.</p>
-  <p><strong>광고 표기</strong> · 이 페이지의 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 구매 가격은 동일하며, 수수료는 쿠팡이 지급합니다.</p>
+  <p><strong>광고 표기</strong> · 이 페이지의 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 구매 가격은 동일하며, 수수료는 쿠팡이 지급합니다. 링크에는 <span class="ad-label">광고</span> 표시를 함께 붙입니다.</p>
   <p><strong>고르는 기준</strong> · 리뷰 수와 실제 사용 후기를 비교해, 살림에서 반복되는 불편을 줄여주는 물건만 소개합니다. 협찬 여부와 관계없이 순서를 정합니다.</p>
   <p><strong>가격·재고</strong> · 표시된 정보는 작성 시점 기준이며, 쿠팡의 가격·배송·재고는 수시로 바뀔 수 있습니다. 결제 전 상품 페이지에서 확인해 주세요.</p>
+  <p><strong>개인정보</strong> · 이 페이지는 회원가입도, 방문자 정보 수집 도구도 쓰지 않습니다. 문의는 아래 이메일로만 받습니다.</p>
 </section>
 
 <footer>

@@ -5,7 +5,28 @@
   "page_state": "페이지에는 상품 링크를 노출하지 않고 '재고·품질 확인 후 순차 오픈 예정' 상태만 표시한다. 아래 상품은 확인 대기 데이터로만 보관한다.",
   "disclosure": "이 페이지의 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
   "updated": "2026-12-13",
-  "note": "product_url 은 쿠팡 실제 상품 상세 페이지(비제휴 상태, 미검증). 파트너스 승인 + 상품별 재고·가격 확인 후, 같은 상품의 link.coupang.com 링크를 partner_link 에 넣고 해당 카드만 index.html 에 되살린다. 한 번에 9개를 올리지 않고 1개씩 확인·오픈한다. 이미지는 assets/img/ 에 보관되어 있다.",
+  "note": "product_url 은 쿠팡 실제 상품 상세 페이지(비제휴 상태, 미검증). 파트너스 승인 + 상품별 재고·가격 확인 후, 같은 상품의 link.coupang.com 링크를 partner_link 에 넣고 해당 카드만 index.html 에 되살린다. 한 번에 9개를 올리지 않고 1개씩 확인·오픈한다. 이미지는 assets/img/ 에 보관되어 있다. 2026-12-13 02:59 KST부터 쿠팡 실시간 재고·가격 검수는 말랑이(뮤즈, 표시 이름 '매니져')가 전담한다. 규칙: 품절·미확인 상품은 게시 금지.",
+  "verify_log": [
+    {
+      "at": "2026-12-13 02:59 KST",
+      "scope": "K1, K2",
+      "result": "K1 품절 / K2 판매중 4,770원(배송비 3,000원)",
+      "by": "말랑이(뮤즈) 브라우저 직접 접속"
+    },
+    {
+      "at": "2026-12-13 03:03~03:09 KST",
+      "scope": "K3, B1, B2, B3, S1, S2, S3",
+      "result": "7개 전부 확인 불가 — 쿠팡 차단(‘요청하신 페이지의 사용권한이 없습니다.’). 새로고침·대기·홈 경유·모바일 도메인 모두 실패. 품절 여부 미확정이므로 게시 금지 유지",
+      "by": "말랑이(뮤즈) 브라우저 직접 접속"
+    },
+    {
+      "at": "2026-12-13 03:18 KST",
+      "scope": "K3, B1 (제한 재시도)",
+      "result": "여전히 차단 — 10여 분 뒤 2개만 접속 1회+새로고침 1회로 재시도했으나 동일 차단. 추가 반복 중단",
+      "by": "말랑이(뮤즈) 브라우저 직접 접속"
+    }
+  ],
+  "next_action": "K3·B1·B2·B3·S1~S3 7개는 쿠팡이 검수용 브라우저 접속을 막고 있어 미확인 상태다. 차단이 풀린 뒤(말랑이 브라우저 재시도 또는 대표님 폰 브라우저/라이브 브라우저 넘김) 다시 확인해 판매중인 것만 연다. K2도 게시 직전 재확인 필요.",
   "categories": [
     {
       "id": "kitchen",
@@ -14,7 +35,12 @@
       "items": [
         {
           "no": "K1",
-          "status": "pending_verification",
+          "status": "sold_out",
+          "stock_check": "품절 (페이지에 '현재 판매 중인 상품이 아닙니다' 표시, 구매 버튼 비활성)",
+          "price": "",
+          "verified_at": "2026-12-13 02:59 KST",
+          "verified_by": "말랑이(뮤즈) 직접 접속 확인",
+          "open": false,
           "img": "assets/img/k1.jpg",
           "card_title": "실리콘 조리도구 5종 세트",
           "product_name": "STARPACK 실리콘 조리도구 5종 세트 (600도 내열 논스틱)",
@@ -24,7 +50,13 @@
         },
         {
           "no": "K2",
-          "status": "pending_verification",
+          "status": "verified_in_stock",
+          "stock_check": "판매중 (장바구니·바로구매 버튼 활성, 12/18 도착 예정)",
+          "price": "4,770원 (배송비 3,000원)",
+          "price_note": "읽힌 가격은 기본 옵션(그린×L) 기준. URL의 itemId/vendorItemId 옵션으로 파트너스 링크 만들 때 한 번 더 확인 필요.",
+          "verified_at": "2026-12-13 02:59 KST",
+          "verified_by": "말랑이(뮤즈) 직접 접속 확인",
+          "open": false,
           "img": "assets/img/k2.jpg",
           "card_title": "접이식 채반 · 물빠짐 바구니",
           "product_name": "야채 접이식채반 세척 휴대용 바구니 실리콘 물빠짐",
@@ -35,6 +67,8 @@
         {
           "no": "K3",
           "status": "pending_verification",
+          "stock_check": "2026-12-13 03:09 검수 시도 — 쿠팡 차단으로 확인 불가(품절 아님, 미확정). 게시 금지.",
+          "open": false,
           "img": "assets/img/k3.jpg",
           "card_title": "실리콘 흡착 뚜껑 3종 세트",
           "product_name": "오프투온 다용도 만능 실리콘 뚜껑 3종 세트",
@@ -52,6 +86,8 @@
         {
           "no": "B1",
           "status": "pending_verification",
+          "stock_check": "2026-12-13 03:09 검수 시도 — 쿠팡 차단으로 확인 불가(품절 아님, 미확정). 게시 금지.",
+          "open": false,
           "img": "assets/img/b1.jpg",
           "card_title": "흡착식 샤워기 거치대",
           "product_name": "팀벌스 무타공 샤워기 거치대 흡착식 각도조절",
@@ -62,6 +98,8 @@
         {
           "no": "B2",
           "status": "pending_verification",
+          "stock_check": "2026-12-13 03:09 검수 시도 — 쿠팡 차단으로 확인 불가(품절 아님, 미확정). 게시 금지.",
+          "open": false,
           "img": "assets/img/b2.jpg",
           "card_title": "규조토 발매트",
           "product_name": "코멧 홈 빨아쓰는 규조토 사각 발매트 40 x 60 cm",
@@ -72,6 +110,8 @@
         {
           "no": "B3",
           "status": "pending_verification",
+          "stock_check": "2026-12-13 03:09 검수 시도 — 쿠팡 차단으로 확인 불가(품절 아님, 미확정). 게시 금지.",
+          "open": false,
           "img": "assets/img/b3.jpg",
           "card_title": "배수구 머리카락 트랩",
           "product_name": "하수구 트랩 1+1 욕실 배수구 덮개 실리콘 머리카락 차단",
@@ -89,6 +129,8 @@
         {
           "no": "S1",
           "status": "pending_verification",
+          "stock_check": "2026-12-13 03:09 검수 시도 — 쿠팡 차단으로 확인 불가(품절 아님, 미확정). 게시 금지.",
+          "open": false,
           "img": "assets/img/s1.jpg",
           "card_title": "접이식 옷장형 수납함",
           "product_name": "채움홈 대형 접이식 리빙박스 수납 정리 옷장형",
@@ -99,6 +141,8 @@
         {
           "no": "S2",
           "status": "pending_verification",
+          "stock_check": "2026-12-13 03:09 검수 시도 — 쿠팡 차단으로 확인 불가(품절 아님, 미확정). 게시 금지.",
+          "open": false,
           "img": "assets/img/s2.jpg",
           "card_title": "문걸이 후크",
           "product_name": "화영언니 다용도 도어 행거 후크 문걸이",
@@ -109,6 +153,8 @@
         {
           "no": "S3",
           "status": "pending_verification",
+          "stock_check": "2026-12-13 03:09 검수 시도 — 쿠팡 차단으로 확인 불가(품절 아님, 미확정). 게시 금지.",
+          "open": false,
           "img": "assets/img/s3.jpg",
           "card_title": "서랍 정리 트레이",
           "product_name": "일상의힘 길이조절 칸막이 다용도 서랍 정리함 트레이",
