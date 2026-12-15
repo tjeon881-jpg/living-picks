@@ -1,10 +1,10 @@
 {
   "site": "살림픽 · 생활꿀템 큐레이션",
   "url": "https://tjeon881-jpg.github.io/living-picks/",
-  "status": "coming_soon",
+  "status": "guides_only",
   "page_state": "페이지에는 상품 링크를 노출하지 않고 '재고·품질 확인 후 순차 오픈 예정' 상태만 표시한다. 아래 상품은 확인 대기 데이터로만 보관한다.",
   "disclosure": "이 페이지의 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-  "updated": "2026-12-13",
+  "updated": "2026-12-15",
   "note": "product_url 은 쿠팡 실제 상품 상세 페이지(비제휴 상태, 미검증). 파트너스 승인 + 상품별 재고·가격 확인 후, 같은 상품의 link.coupang.com 링크를 partner_link 에 넣고 해당 카드만 index.html 에 되살린다. 한 번에 9개를 올리지 않고 1개씩 확인·오픈한다. 이미지는 assets/img/ 에 보관되어 있다. 2026-12-13 02:59 KST부터 쿠팡 실시간 재고·가격 검수는 말랑이(뮤즈, 표시 이름 '매니져')가 전담한다. 규칙: 품절·미확인 상품은 게시 금지.",
   "verify_log": [
     {
@@ -164,5 +164,7 @@
         }
       ]
     }
-  ]
+  ],
+  "opened_count": 0,
+  "guides_count": 3
 }

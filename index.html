@@ -154,6 +154,45 @@
     border-radius:6px; padding:1px 6px; vertical-align:2px;
   }
 
+  /* ── 살림 가이드 (글 본체 · 상품 카드보다 위) ── */
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .guides{margin:16px 0 14px}
+  .kd-h{margin:0; font-size:16px; font-weight:800; letter-spacing:-.02em}
+  .kd-sub{margin:6px 0 0; font-size:12.5px; color:var(--ink-soft); letter-spacing:-.01em}
+  .kd-nav{display:flex; gap:7px; min-width:0; margin-top:11px; padding-bottom:4px; overflow-x:auto; scrollbar-width:none}
+  .kd-nav::-webkit-scrollbar{display:none}
+  .kd-nav a{
+    flex:0 0 auto; white-space:nowrap; font-size:12px; font-weight:700; letter-spacing:-.01em;
+    color:var(--chip-ink); background:var(--chip); border:1px solid var(--chip-line);
+    border-radius:999px; padding:6px 11px;
+  }
+  .guide{
+    content-visibility:auto; contain-intrinsic-size:auto 420px; scroll-margin-top:56px;
+    margin-top:12px; padding:18px 16px 15px;
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:0 1px 2px rgba(31,35,40,.03);
+  }
+  .guide .kd-kicker{
+    display:inline-block; margin:0; font-size:11.5px; font-weight:800; letter-spacing:.02em;
+    color:var(--accent); background:var(--accent-soft); border-radius:999px; padding:3px 9px;
+  }
+  .guide h3{margin:10px 0 8px; font-size:17px; font-weight:800; line-height:1.4; letter-spacing:-.025em}
+  .guide .kd-lead{margin:0 0 14px; font-size:13.5px; color:var(--ink); line-height:1.7}
+  .guide h4{margin:16px 0 8px; font-size:13.5px; font-weight:800; letter-spacing:-.01em}
+  .guide h4::before{content:""; display:inline-block; width:3px; height:12px; margin-right:7px; border-radius:2px; background:var(--accent); vertical-align:-1px}
+  .guide p{margin:0 0 11px; font-size:13px; color:var(--ink-soft); line-height:1.75; letter-spacing:-.01em}
+  .guide ol,.guide ul{margin:0 0 12px; padding-left:19px}
+  .guide li{margin:0 0 8px; font-size:13px; color:var(--ink-soft); line-height:1.72; letter-spacing:-.01em}
+  .guide li::marker{color:var(--accent); font-weight:800}
+  .guide table.spec{width:100%; margin:2px 0 14px; border-collapse:collapse; font-size:12px; table-layout:fixed}
+  .guide table.spec th,.guide table.spec td{padding:7px 6px; text-align:left; vertical-align:top; line-height:1.5; border-bottom:1px solid var(--line)}
+  .guide table.spec thead th{color:var(--ink); font-weight:800; font-size:11.5px; border-bottom:1.5px solid var(--accent)}
+  .guide table.spec thead th:first-child{width:76px}
+  .guide table.spec tbody th{width:70px; color:var(--ink); font-weight:700; font-size:11.5px}
+  .guide table.spec tbody td{color:var(--ink-soft)}
+  .guide .kd-callout{margin:0 0 14px; padding:11px 13px; border-radius:12px; background:var(--accent-soft); color:var(--ink); font-size:12.5px; font-weight:700; line-height:1.6}
+  .guide .kd-note{margin:0; padding-top:11px; border-top:1px dashed var(--line); font-size:11.5px; color:var(--ink-soft); line-height:1.65; opacity:.92}
+
   /* ── 안내 ── */
   .about{
     margin:22px 20px 0; padding:16px; border-radius:var(--radius);
@@ -181,17 +220,104 @@
 </div>
 
 <header class="hero">
-  <span class="badge">오픈 준비 중</span>
+  <span class="badge">가이드 3편 공개</span>
   <h1>살림이 <span>5분</span> 편해지는<br>물건들만 모읍니다</h1>
   <p class="sub">주방 · 욕실 · 수납, 매일 쓰는 살림템만 골라 하나씩 소개합니다.</p>
 </header>
 
 <div class="status" role="status">
   <span class="dot" aria-hidden="true"></span>
-  <span>생활꿀템 큐레이션 · 재고·품질 확인 후 순차 오픈 예정</span>
+  <span>생활꿀템 가이드 공개 · 상품은 재고·가격 확인 후 순차 오픈</span>
 </div>
 
 <main>
+  <!-- 가이드 글 -->
+  <section class="guides" id="guides" aria-labelledby="guides-t">
+    <h2 class="kd-h" id="guides-t">살림 가이드</h2>
+    <p class="kd-sub">비교표·순서·도구 정리. 상품을 사기 전에 확인할 것을 먼저 적습니다.</p>
+    <nav class="kd-nav" aria-label="가이드 글 목록">
+      <a href="#drain-trap-silicone-vs-steel">01 배수구 트랩 실리콘 vs 스테인리스</a>
+      <a href="#bathroom-mold-order">02 욕실 곰팡이 제거 순서</a>
+      <a href="#december-deep-clean-tools">03 12월 대청소 도구 5개</a>
+    </nav>
+    <article class="guide" id="drain-trap-silicone-vs-steel">
+      <p class="kd-kicker">가이드 01 · 스펙 비교</p>
+      <h3>배수구 트랩, 실리콘 vs 스테인리스 — 무엇부터 확인할까</h3>
+      <p class="kd-lead">배수구가 자주 막히는 집에서 먼저 바꾸는 건 약이 아니라 거름망입니다. 다만 실리콘형과 스테인리스형은 걸러내는 방식이 달라서, 집 배수구에 맞는 쪽이 따로 있습니다.</p>
+      <h4>1. 구경과 형태부터 잰다</h4>
+      <p>배수구 덮개를 들어내고 안쪽을 잽니다. 원형이면 지름, 사각이면 가로와 세로를 1mm 단위로 재면 충분합니다. 제품 표기에 적힌 숫자와 비교해서, 표기보다 우리 집이 크면 판이 헐거워 뜨고 작으면 아예 들어가지 않습니다.</p>
+      <p>중앙에 트랩 나사가 있는 배수구라면 그 자리를 완전히 덮는 제품은 피합니다. 급하게 관을 열어야 할 때 나사를 풀 자리가 없어지기 때문입니다.</p>
+      <h4>2. 두 방식이 갈리는 지점</h4>
+      <table class="spec">
+        <thead><tr><th scope="col"><span class="sr-only">항목</span></th><th scope="col">실리콘형</th><th scope="col">스테인리스형</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">거르는 방식</th><td>눌러 끼우거나 얹는 판에 촘촘한 구멍</td><td>얹어 두는 판에 넓은 홈</td></tr>
+        <tr><th scope="row">물 빠짐</th><td>구멍이 촘촘할수록 느려질 수 있음</td><td>비교적 빠른 편</td></tr>
+        <tr><th scope="row">머리카락</th><td>판 위에서 잡힘</td><td>옆 틈으로 빠질 수 있음</td></tr>
+        <tr><th scope="row">청소</th><td>들고 털면 끝. 오래 쓰면 변색·늘어남</td><td>무게로 밀착. 들고 털기</td></tr>
+        <tr><th scope="row">맞는 집</th><td>배수구 면이 평평하고 구경이 일정</td><td>물 빠짐이 느린 배수구</td></tr>
+        </tbody>
+      </table>
+      <p>표에 적은 차이는 제조사 표기와 구매 후기에서 반복해서 나오는 내용만 골랐습니다. 같은 재질이라도 제품마다 구멍 크기와 판 두께가 달라서, 고를 때는 재질보다 구멍 크기와 두께를 먼저 봅니다.</p>
+      <h4>3. 우리 집 기준 세 줄</h4>
+      <ol>
+        <li>구경과 형태가 안 맞으면 재질은 의미가 없습니다. 이것만 먼저 확인하세요.</li>
+        <li>물이 천천히 빠지는 집은 구멍이 넓은 스테인리스형, 머리카락 청소가 귀찮은 집은 실리콘형이 편합니다.</li>
+        <li>거름망은 예방입니다. 이미 막힌 관은 따로 뚫어야 하고, 거름망은 주 1회 비우는 것이 본체입니다.</li>
+      </ol>
+      <p class="kd-callout">트랩을 바꿔도 주 1회 비우지 않으면 2주 안에 원래대로 돌아옵니다.</p>
+      <p class="kd-note">이 글은 직접 써 본 제품 후기가 아니라, 제조사 표기(재질·구경·구멍)와 구매 후기에서 확인한 스펙 차이를 정리한 글입니다. 실제로 써 본 뒤 후기를 따로 덧붙이겠습니다.</p>
+    </article>
+    <article class="guide" id="bathroom-mold-order">
+      <p class="kd-kicker">가이드 02 · 순서 가이드</p>
+      <h3>욕실 곰팡이 제거 순서 — 문지르기 전에 할 일</h3>
+      <p class="kd-lead">욕실 곰팡이는 힘으로 문지르면 표면만 지워집니다. 순서를 바꾸면 같은 시간에 더 멀리 갑니다.</p>
+      <h4>1. 순서는 이렇게</h4>
+      <ol>
+        <li>물기부터 없앱니다. 물이 묻은 상태에서는 제거제가 물에 희석됩니다. 샤워 직후라면 물기를 한 번 닦고 시작하세요.</li>
+        <li>제거제를 바르고 그대로 둡니다. 문지르지 말고 제품에 적힌 시간만큼 기다립니다.</li>
+        <li>물로 헹굽니다. 헹군 물이 다른 자재에 오래 닿지 않게 배수 방향을 봅니다.</li>
+        <li>완전히 말립니다. 여기서 대충 말리면 같은 자리가 며칠 안에 다시 검게 올라옵니다. 선풍기나 환기로 끝까지 말립니다.</li>
+      </ol>
+      <h4>2. 절대 섞지 않는 것</h4>
+      <p>락스(차아염소산나트륨)와 산성 세제(구연산·식초)를 섞으면 염소가스가 생깁니다. 곰팡이 제거제와 욕실 세정제를 동시에 뿌리는 것도 같은 이유로 피합니다. 한 제품을 쓰고 헹군 뒤에 다른 제품을 씁니다.</p>
+      <p>환기 없이 밀폐된 욕실에서 쓰지 않습니다. 창이나 문을 열고, 장갑과 마스크를 끼고, 눈에 튈 수 있으면 안경을 씁니다.</p>
+      <h4>3. 다시 안 생기게 하는 쪽</h4>
+      <ul>
+        <li>샤워 뒤 물기를 미는 습관이 재발 간격을 늦춥니다. 마지막 30초면 됩니다.</li>
+        <li>환기는 길게 한 번보다 짧게 여러 번이 낫습니다. 아침·저녁 한 번씩.</li>
+        <li>커튼을 창에 붙여 두면 그 틈이 가장 먼저 삽니다. 손바닥 하나만 띄웁니다.</li>
+        <li>실리콘 줄눈 속까지 검게 든 곰팡이는 표면 제거로 안 빠집니다. 이때는 줄눈을 다시 넣는 쪽이 빠릅니다.</li>
+      </ul>
+      <p class="kd-callout">문지르는 시간을 줄이고, 기다리는 시간을 늘리는 쪽이 덜 힘듭니다.</p>
+      <p class="kd-note">이 글은 특정 제품의 사용 후기가 아니라, 제품 표기와 일반 안전 수칙(세제 혼합 금지·환기)을 정리한 안내입니다. 제품을 고를 때는 표시된 사용 시간과 재질 주의 문구를 먼저 보세요.</p>
+    </article>
+    <article class="guide" id="december-deep-clean-tools">
+      <p class="kd-kicker">가이드 03 · 도구 정리</p>
+      <h3>12월 대청소 도구 5개 — 사도 안 쓰는 것 빼고</h3>
+      <p class="kd-lead">대청소는 도구를 늘리는 일이 아니라 순서를 줄이는 일입니다. 12월에 실제로 손이 가는 것만 다섯 가지로 골랐습니다.</p>
+      <h4>1. 순서가 먼저</h4>
+      <p>정리 → 먼지 → 닦기 순서입니다. 물건을 옮기기 전에 닦으면 같은 자리를 두 번 닦습니다. 그리고 천장·선반 → 가구 → 바닥, 안쪽에서 바깥쪽으로 갑니다. 욕실은 마지막입니다. 물을 쓰는 공간이라 먼저 하면 다시 더러워집니다.</p>
+      <h4>2. 도구 다섯</h4>
+      <ol>
+        <li>마른 극세사 걸레 두 장. 젖은 걸레로 먼지를 밀면 먼지가 물에 뭉쳐 다시 붙습니다. 마른 걸레로 한 번, 물걸레로 한 번.</li>
+        <li>물걸레 또는 밀대. 손이 가는 곳은 손걸레, 넓은 바닥은 밀대. 하나만 고르라면 밀대보다 손걸레입니다.</li>
+        <li>틈새솔. 창틀 레일, 수도꼭지 아래, 가스레인지 테두리처럼 걸레가 안 닿는 곳은 이것 하나로 끝납니다.</li>
+        <li>중성세제 한 병. 재질별 전용 세제를 여러 개 두면 대부분 남습니다. 성분이 비슷한 제품이 많아 한 병으로 충분한 경우가 많습니다.</li>
+        <li>정리용 바구니와 봉투. 정리 단계에서 버릴 것을 바로 담아 내보내야 먼지 단계로 넘어갑니다.</li>
+      </ol>
+      <h4>3. 사도 안 쓰는 것</h4>
+      <ul>
+        <li>스팀 청소기. 무겁고 보관 자리를 차지합니다. 한 달에 한 번 쓸 물건이면 꺼내는 일 자체가 일이 됩니다.</li>
+        <li>창문 전용 청소기. 창틀에 고인 물은 걸레 한 장으로 끝나는 경우가 많습니다.</li>
+        <li>향초·방향제. 먼지를 다 닦기 전에 뿌리면 냄새가 먼지와 섞입니다. 마지막에 씁니다.</li>
+        <li>대형 청소 카트. 집 청소에는 과합니다. 바구니 하나로 충분합니다.</li>
+      </ul>
+      <p class="kd-callout">도구는 하나 사면 하나 버리기. 순서를 바꾸는 것이 도구를 늘리는 것보다 빠릅니다.</p>
+      <p class="kd-note">이 글은 특정 제품의 사용 후기가 아니라, 청소 순서와 도구 역할을 정리한 안내입니다. 제품을 고를 때는 재질·크기 표기를 먼저 보세요.</p>
+    </article>
+  </section>
+
   <div class="grid">
 
     <!-- 주방 -->
@@ -232,6 +358,7 @@
   <p><strong>오픈 순서</strong> · 상품마다 판매 페이지의 재고·가격·구성을 직접 확인한 뒤, 확인이 끝난 것부터 하나씩 링크를 열어둡니다. 확인 전 상품은 이 페이지에 올리지 않습니다.</p>
   <p><strong>광고 표기</strong> · 이 페이지의 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 구매 가격은 동일하며, 수수료는 쿠팡이 지급합니다. 링크에는 <span class="ad-label">광고</span> 표시를 함께 붙입니다.</p>
   <p><strong>고르는 기준</strong> · 리뷰 수와 실제 사용 후기를 비교해, 살림에서 반복되는 불편을 줄여주는 물건만 소개합니다. 협찬 여부와 관계없이 순서를 정합니다.</p>
+  <p><strong>가이드 글</strong> · 비교표·순서·도구 정리는 제조사 표기와 구매 후기에서 확인한 내용으로 씁니다. 직접 써 본 제품이 아니면 그 사실을 글 마지막에 적고, 써 본 뒤 후기를 덧붙입니다.</p>
   <p><strong>가격·재고</strong> · 표시된 정보는 작성 시점 기준이며, 쿠팡의 가격·배송·재고는 수시로 바뀔 수 있습니다. 결제 전 상품 페이지에서 확인해 주세요.</p>
   <p><strong>개인정보</strong> · 이 페이지는 회원가입도, 방문자 정보 수집 도구도 쓰지 않습니다. 문의는 아래 이메일로만 받습니다.</p>
 </section>
