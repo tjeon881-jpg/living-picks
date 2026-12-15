@@ -43,9 +43,6 @@ CATS = [
     ("store", "수납"),
 ]
 
-BADGE_DEFAULT = '<span class="badge">오픈 준비 중</span>'
-STATUS_DEFAULT = "<span>생활꿀템 큐레이션 · 재고·품질 확인 후 순차 오픈 예정</span>"
-
 
 def esc(text: str) -> str:
     return html.escape(str(text or ""), quote=True)
