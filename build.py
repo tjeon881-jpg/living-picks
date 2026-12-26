@@ -36,6 +36,7 @@ import html
 import json
 import re
 import sys
+import urllib.parse
 from datetime import date
 from pathlib import Path
 
@@ -51,6 +52,60 @@ CATS = [
 ]
 
 GUIDE_MARK = "  <!-- 가이드 글 -->\n"
+
+# ── 유입 추적(UTM) — guides.json `tracking.utm` 이 허용목록의 원본 ──
+#  살림픽은 정적 GitHub Pages(서버 없음). 프로필 링크 1곳에 UTM 을 붙여 출처·CTA 변형을 나누고,
+#  index.html 의 인라인 스크립트가 **허용된 값만** 읽어 브라우저 localStorage 에만 남긴다.
+#  외부 전송·쿠키·개인 식별 0. 허용목록 밖의 값은 읽지도 저장하지도 않는다.
+UTM_PARAMS = ("utm_source", "utm_medium", "utm_campaign", "utm_content")
+UTM_ALLOWED = {
+    "utm_source": ("threads", "instagram"),
+    "utm_medium": ("social",),
+    "utm_campaign": ("winter-humidifier",),
+    "utm_content": ("cta-A", "cta-B", "cta-C"),
+}
+UTM_BASE = "https://tjeon881-jpg.github.io/living-picks/"
+UTM_START = "<!-- 유입 추적(UTM): 시작 -->"
+UTM_END = "<!-- 유입 추적(UTM): 끝 -->"
+
+UTM_SCRIPT = r"""(function(){
+  "use strict";
+  var el = document.getElementById("utm-config");
+  if (!el) return;
+  var cfg = {};
+  try { cfg = JSON.parse(el.textContent || "{}"); } catch (e) { return; }
+  var allow = cfg.allow || {};
+  var params = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
+  var KEY = "livingpicks_utm_v1";
+  var CLICKS = "livingpicks_clicks_v1";
+  function read(key){ try { return JSON.parse(window.localStorage.getItem(key) || "null"); } catch (e) { return null; } }
+  function write(key, val){ try { window.localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+  var qs = null;
+  try { qs = new URLSearchParams(window.location.search); } catch (e) {}
+  if (qs) {
+    var hit = {};
+    var n = 0;
+    params.forEach(function(p){
+      var v = qs.get(p);
+      if (v && Array.isArray(allow[p]) && allow[p].indexOf(v) !== -1) { hit[p] = v; n++; }
+    });
+    if (n > 0) {
+      var prev = read(KEY) || {};
+      write(KEY, { first: prev.first || hit, last: hit, last_at: new Date().toISOString() });
+    }
+  }
+  document.addEventListener("click", function(ev){
+    var t = ev.target;
+    var a = t && t.closest ? t.closest('a[rel~="sponsored"]') : null;
+    if (!a) return;
+    var rec = read(KEY) || {};
+    var arr = read(CLICKS);
+    if (!Array.isArray(arr)) arr = [];
+    arr.push({ at: new Date().toISOString(), href: String(a.getAttribute("href") || "").slice(0, 500), utm: rec.last || rec.first || null });
+    if (arr.length > 30) arr = arr.slice(-30);
+    write(CLICKS, arr);
+  });
+})();"""
 
 
 def esc(text: str) -> str:
@@ -114,6 +169,7 @@ def validate_guides(guides: dict) -> list:
     """열려는 글이 갖춰야 할 것. 미사용 명시(note)가 없으면 빌드를 멈춘다."""
     problems = []
     seen = set()
+    seen_link_no: set = set()
     for g in guides.get("articles", []):
         if g.get("open") is not True:
             continue
@@ -126,6 +182,14 @@ def validate_guides(guides: dict) -> list:
         elif slug in seen:
             problems.append(f"{no}: slug {slug!r} 가 중복입니다")
         seen.add(slug)
+        link_no = g.get("link_no")
+        if link_no is not None:
+            if not isinstance(link_no, int) or isinstance(link_no, bool) or link_no < 1:
+                problems.append(f"{no}: link_no 는 1 이상의 정수여야 합니다 — {link_no!r}")
+            elif link_no in seen_link_no:
+                problems.append(f"{no}: link_no {link_no} 가 다른 글과 중복입니다")
+            else:
+                seen_link_no.add(link_no)
         if not (g.get("note") or "").strip():
             problems.append(f"{no}: note(미사용 명시·출처) 가 비었습니다 — 직접 써 본 글이 아니면 그 사실을 적어야 합니다")
         if not g.get("blocks"):
@@ -149,9 +213,127 @@ def validate_guides(guides: dict) -> list:
                     if len(r) != len(heads):
                         problems.append(f"{no}: table 행의 칸 수가 headers 와 다릅니다 — {r!r}")
                         break
+            elif kind == "links":
+                links = b.get("items") or []
+                if not links:
+                    problems.append(f"{no}: links 블록에 items 가 없습니다")
+                for it in links:
+                    if not (it.get("label") or "").strip():
+                        problems.append(f"{no}: links 항목에 label 이 없습니다")
+                    url = (it.get("url") or "").strip()
+                    if not url.startswith("https://link.coupang.com/"):
+                        problems.append(f"{no}: links 항목 URL 이 쿠팡 파트너스 단축 링크가 아닙니다 — {url[:60]}")
             else:
                 problems.append(f"{no}: 알 수 없는 블록 kind={kind!r}")
     return problems
+
+
+def validate_tracking(guides: dict) -> list[str]:
+    """UTM 허용목록·예시 URL 이 규칙 안인지. 어긋나면 빌드를 멈춘다."""
+    problems: list[str] = []
+    utm = (guides.get("tracking") or {}).get("utm") if isinstance(guides.get("tracking"), dict) else None
+    if not isinstance(utm, dict):
+        return ["tracking.utm 이 없습니다 — UTM 파라미터 안내·허용목록이 필요합니다"]
+    base = (utm.get("base_url") or "").strip()
+    if base != UTM_BASE:
+        problems.append(f"tracking.utm.base_url 이 살림픽 주소가 아닙니다 — {base!r}")
+    allow = utm.get("allow")
+    if not isinstance(allow, dict):
+        problems.append("tracking.utm.allow 가 없습니다")
+        return problems
+    if set(allow) != set(UTM_PARAMS):
+        problems.append(f"tracking.utm.allow 키는 {list(UTM_PARAMS)} 여야 합니다 — {sorted(allow)}")
+    for p in UTM_PARAMS:
+        vals = allow.get(p)
+        if not isinstance(vals, list) or not vals:
+            problems.append(f"tracking.utm.allow.{p} 가 비었습니다")
+            continue
+        bad = [v for v in vals if v not in UTM_ALLOWED[p]]
+        if bad:
+            problems.append(f"tracking.utm.allow.{p} 에 허용 밖 값 {bad} — 허용: {list(UTM_ALLOWED[p])}")
+    examples = utm.get("examples") or []
+    if not isinstance(examples, list) or len(examples) < 2:
+        problems.append("tracking.utm.examples 가 2개 미만입니다")
+        examples = []
+    for url in examples:
+        if not isinstance(url, str) or not url.startswith(base + "?"):
+            problems.append(f"예시 URL 이 base_url 로 시작하지 않습니다 — {str(url)[:70]}")
+            continue
+        q = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query, keep_blank_values=True)
+        for p in q:
+            if p not in UTM_PARAMS:
+                problems.append(f"예시 URL 에 허용 외 파라미터 {p!r} — {url[:80]}")
+        for p in UTM_PARAMS:
+            for v in q.get(p, []):
+                if v not in (allow.get(p) or []):
+                    problems.append(f"예시 URL 의 {p}={v!r} 가 허용목록 밖입니다 — {url[:80]}")
+        if not all(q.get(p) for p in UTM_PARAMS):
+            problems.append(f"예시 URL 에 UTM 4개 값이 다 있지 않습니다 — {url[:80]}")
+    if not (utm.get("link_rule") or "").strip():
+        problems.append("tracking.utm.link_rule 이 비었습니다")
+    return problems
+
+
+def utm_config(guides: dict) -> dict:
+    """index.html 에 심는 UTM 설정(허용목록만). 값은 모두 guides.json 허용목록 안에서만 나온다."""
+    utm = ((guides.get("tracking") or {}).get("utm") or {})
+    allow = utm.get("allow") or {}
+    clean = {p: [v for v in (allow.get(p) or []) if v in UTM_ALLOWED[p]] for p in UTM_PARAMS}
+    return {
+        "version": utm.get("version") or 1,
+        "base_url": utm.get("base_url") or UTM_BASE,
+        "allow": clean,
+        "link_rule": utm.get("link_rule") or "",
+    }
+
+
+def utm_links(guides: dict) -> list[dict]:
+    """출처·CTA 변형 조합의 UTM 링크 목록(프로필 링크에 붙여 쓴다)."""
+    cfg = utm_config(guides)
+    base, allow = cfg["base_url"], cfg["allow"]
+    out = []
+    for source in allow.get("utm_source", []):
+        for content in allow.get("utm_content", []):
+            q = {
+                "utm_source": source,
+                "utm_medium": (allow.get("utm_medium") or [""])[0],
+                "utm_campaign": (allow.get("utm_campaign") or [""])[0],
+                "utm_content": content,
+            }
+            out.append({"source": source, "content": content,
+                        "url": base + "?" + urllib.parse.urlencode(q)})
+    return out
+
+
+def utm_guide_text(guides: dict) -> str:
+    links = utm_links(guides)
+    allow = utm_config(guides)["allow"]
+    lines = [
+        "살림픽 UTM 링크 가이드 — 프로필 링크 1곳에 붙여 씁니다(게시 글 본문 링크 금지).",
+        "규칙: " + (guides.get("tracking") or {}).get("utm", {}).get("link_rule", ""),
+        "허용값: " + " · ".join(f"{p}={'|'.join(allow.get(p, []))}" for p in UTM_PARAMS),
+        "",
+    ]
+    for i, link in enumerate(links, 1):
+        lines.append(f"{i:02d}. [{link['source']} · {link['content']}] {link['url']}")
+    lines.append("")
+    lines.append("※ 이 값은 방문자 브라우저 localStorage 에만 남고 외부로 보내지 않습니다(쿠키·개인 식별 0).")
+    return "\n".join(lines)
+
+
+def utm_section(page: str, guides: dict) -> str:
+    """index.html 의 유입 추적 블록을 guides.json 으로 다시 만든다(양방향)."""
+    pat = re.compile(re.escape(UTM_START) + r".*?" + re.escape(UTM_END), re.S)
+    if not pat.search(page):
+        raise SystemExit("index.html 에 '유입 추적(UTM): 시작/끝' 마커가 없습니다 — 페이지 구조가 바뀌었는지 확인하세요")
+    cfg_json = json.dumps(utm_config(guides), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    block = (
+        UTM_START + "\n"
+        '<script id="utm-config" type="application/json">' + cfg_json + "</script>\n"
+        "<script>\n" + UTM_SCRIPT + "\n</script>\n"
+        + UTM_END
+    )
+    return pat.sub(lambda _m: block, page, count=1)
 
 
 def item_block(it: dict) -> str:
@@ -247,6 +429,18 @@ def guide_blocks(blocks: list) -> str:
                 f"        <tbody>\n{rows}\n        </tbody>\n"
                 "      </table>"
             )
+        elif kind == "links":
+            links = b.get("items") or []
+            if (b.get("title") or "").strip():
+                out.append(f'      <h4>{esc(b.get("title"))}</h4>')
+            rows = "\n".join(
+                '        <li><a class="kd-link" href="%s" target="_blank" rel="sponsored nofollow noopener">'
+                '<span class="kd-link-name">%s</span>'
+                '<span class="kd-go">쿠팡에서 보기 <span class="ad-label">광고</span></span></a></li>'
+                % (esc(it.get("url")), esc(it.get("label")))
+                for it in links
+            )
+            out.append('      <ul class="kd-links">\n' + rows + "\n      </ul>")
     return "\n".join(out)
 
 
@@ -255,6 +449,9 @@ def guide_article(g: dict, idx: int) -> str:
     kind = (g.get("kind_label") or "").strip()
     if kind:
         kicker = f"{kicker} · {esc(kind)}"
+    link_no = g.get("link_no")
+    if isinstance(link_no, int) and not isinstance(link_no, bool):
+        kicker = f'<span class="kd-no">[{link_no}번]</span> {kicker}'
     return (
         '    <article class="guide" id="%s">\n'
         '      <p class="kd-kicker">%s</p>\n'
@@ -287,8 +484,16 @@ def guides_section(page: str, guides: dict) -> str:
         return pat.sub(GUIDE_MARK, page, count=1)
 
     body = "\n".join(guide_article(g, i) for i, g in enumerate(opened, 1))
+
+    def _nav_label(g: dict, i: int) -> str:
+        label = esc(g.get("nav_label") or g.get("title"))
+        link_no = g.get("link_no")
+        if isinstance(link_no, int) and not isinstance(link_no, bool):
+            return '<span class="kd-no">[%d번]</span> %s' % (link_no, label)
+        return "%02d %s" % (i, label)
+
     nav = "".join(
-        '      <a href="#%s">%02d %s</a>\n' % (esc(g.get("slug")), i, esc(g.get("nav_label") or g.get("title")))
+        '      <a href="#%s">%s</a>\n' % (esc(g.get("slug")), _nav_label(g, i))
         for i, g in enumerate(opened, 1)
     )
     block = (
@@ -325,6 +530,7 @@ def build(page: str, items: dict, guides: dict) -> str:
     for cid, label in CATS:
         page = cat_block(page, cid, label, items)
     page = guides_section(page, guides)
+    page = utm_section(page, guides)
     total = sum(len(open_items(items, cid)) for cid, _ in CATS)
     gtotal = len(open_guides(guides))
     page = re.sub(
@@ -346,16 +552,21 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--write", action="store_true", help="index.html 과 items.json 상태를 실제로 쓴다")
     ap.add_argument("--check", action="store_true", help="index.html 이 items.json·guides.json 과 맞는지 검사만 한다")
+    ap.add_argument("--utm-guide", action="store_true", help="UTM 링크 가이드만 출력하고 끝낸다")
     args = ap.parse_args()
 
     items = load_items()
     guides = load_guides()
-    problems = validate(items) + validate_guides(guides)
+    problems = validate(items) + validate_guides(guides) + validate_tracking(guides)
     if problems:
         print("열 수 없는 항목이 있습니다 — 빌드를 멈춥니다:", file=sys.stderr)
         for p in problems:
             print("  ·", p, file=sys.stderr)
         return 2
+
+    if args.utm_guide:
+        print(utm_guide_text(guides))
+        return 0
 
     current = PAGE.read_text(encoding="utf-8")
     built = build(current, items, guides)

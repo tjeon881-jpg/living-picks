@@ -1,7 +1,7 @@
 {
   "site": "살림픽 · 생활꿀템 큐레이션",
   "status": "guides_ready",
-  "updated": "2026-12-15",
+  "updated": "2026-12-27",
   "note": "살림픽 페이지의 '글' 본체. build.py 가 이 파일을 읽어 index.html 의 가이드 섹션을 만든다. open:true 인 글만 페이지에 나오고, 전부 false 면 페이지는 글 섹션 없이 '오픈 준비 중' 상태로 정확히 돌아간다. 상품 카드가 0개여도 이 글로 페이지를 열 수 있다(광고 비중 과다=B등급 회피). 작성 원칙: ⑴ 대표님 확정(2026-12-15 19:28) 1번 — 실사용 + 미사용 명시 스펙비교형 허용. 직접 써 본 글이 아니면 note 에 그 사실을 반드시 적는다. ⑴-2 판매가를 쓰지 않는다('가격·배송은 링크에서 확인'). ⑵ 확인하지 않은 효능·최상급 표현을 쓰지 않는다. ⑶ 상품 링크는 검수 5문항을 통과한 것만(현재 0개). ⑷ 네이버 블로그에는 이 스펙·비교 원고를 올리지 않는다(비체험 원고 미노출 기준).",
   "articles": [
     {
@@ -191,6 +191,152 @@
         }
       ],
       "note": "이 글은 특정 제품의 사용 후기가 아니라, 청소 순서와 도구 역할을 정리한 안내입니다. 제품을 고를 때는 재질·크기 표기를 먼저 보세요."
+    },
+    {
+      "no": "G4",
+      "open": true,
+      "link_no": 1,
+      "slug": "humidifier-ultrasonic-heated-hybrid",
+      "kind_label": "스펙 비교",
+      "title": "겨울 가습기 초음파 vs 가열식 vs 복합식 — 고르는 3기준",
+      "nav_label": "가습기 3방식 비교",
+      "lead": "겨울에 난방을 오래 켜면 실내 습도가 30% 아래로 떨어지기 쉽습니다. 가습기를 찾을 때 갈리는 건 초음파·가열식·복합식 세 방식입니다. 이름만 보고 고르면 놓치기 쉬운 차이를 스펙 표기만으로 정리했습니다.",
+      "blocks": [
+        {
+          "kind": "h",
+          "text": "1. 방식부터 — 초음파식 vs 가열식 vs 복합식"
+        },
+        {
+          "kind": "p",
+          "text": "작동 원리가 다르면 소비전력·소음·세척 부담이 함께 달라집니다. 같은 4L라도 방식이 다르면 쓰는 느낌이 다른 이유입니다."
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "",
+            "초음파식",
+            "가열식",
+            "복합식"
+          ],
+          "rows": [
+            [
+              "원리",
+              "진동으로 물을 안개로",
+              "물을 끓여 뜨거운 스팀",
+              "가습과 공기청정 결합"
+            ],
+            [
+              "소비전력",
+              "18~24W 안팎",
+              "300W 안팎",
+              "모델별 표기 확인"
+            ],
+            [
+              "소음·예열",
+              "조용한 편 · 예열 없음",
+              "끓는 소리 · 예열 5~10분",
+              "청정 모드 소음 별도"
+            ],
+            [
+              "위생·세척",
+              "매일 물 갈기 · 자주 세척",
+              "세척 부담 적은 편",
+              "물통과 필터 함께 관리"
+            ],
+            [
+              "주의점",
+              "물때·냄새 · 찬 안개",
+              "전기 소모 · 화상 주의",
+              "필터 교체 비용"
+            ],
+            [
+              "맞는 집",
+              "침실·원룸, 저전력",
+              "아이·반려동물 있는 집",
+              "방 하나에 두 기능"
+            ]
+          ]
+        },
+        {
+          "kind": "h",
+          "text": "2. 용량·가습량 — 밤새 쓰는 시간으로 계산"
+        },
+        {
+          "kind": "p",
+          "text": "잠자는 동안(7~9시간) 쓰려면 4L 이상이 일반적입니다. 제품 표기의 연속 사용 시간은 보통 약한 단계 기준이라 세게 틀면 짧아집니다. 넓은 거실은 최대 가습량(mL/h)을 봅니다. 침실·작은 방은 140mL/h 안팎, 그보다 넓은 공간은 300mL/h 이상을 표기한 제품이 맞습니다."
+        },
+        {
+          "kind": "h",
+          "text": "3. 세척 구조 — 통째로 씻기는지"
+        },
+        {
+          "kind": "ul",
+          "items": [
+            "물통·분무구·진동자까지 완전히 분리돼 통째로 씻기는지 봅니다.",
+            "수조 재질은 스테인리스가 플라스틱보다 긁힘·냄새 관리에 유리한 편입니다.",
+            "상부급수면 물통을 들고 옮기지 않아도 됩니다.",
+            "가열식 포트는 물세척이 안 되고 자동세척(구연산 등)만 되는 모델도 있으니 표기를 확인합니다."
+          ]
+        },
+        {
+          "kind": "h",
+          "text": "4. 집별로 이렇게 고르세요"
+        },
+        {
+          "kind": "ol",
+          "items": [
+            "원룸·예산 우선·첫 가습기 → 초음파식 4L, 상부급수. 대신 물통을 매일 비우고 주 1~2회 씻습니다.",
+            "세척은 쉽게, 소음은 낮게 → 스테인리스 수조·완전 분리 통세척·저소음 표기 모델.",
+            "아이·반려동물 있는 집, 뜨거운 스팀·자동세척 → 가열식. 단 전기 소모와 화상 주의, 높은 곳에 두고 단독 콘센트를 씁니다.",
+            "넓은 거실 → 최대 가습량이 큰 쪽. 침실은 140mL/h 안팎도 충분합니다."
+          ]
+        },
+        {
+          "kind": "callout",
+          "text": "적정 실내 습도는 일반적으로 40~60%로 알려져 있습니다. 기기 표시보다 온습도계로 확인하는 편이 정확합니다."
+        },
+        {
+          "kind": "links",
+          "title": "가습기 3종 구매 링크 — 가격·재고는 링크에서 확인",
+          "items": [
+            {
+              "label": "① 홈플래닛 초음파 가습기 4L — 상부급수 입문용",
+              "url": "https://link.coupang.com/a/jLPayEMJrM"
+            },
+            {
+              "label": "② 듀플렉스 가열식 가습기 4.5L — 스팀·자동세척",
+              "url": "https://link.coupang.com/a/jLPdbUVRKu"
+            },
+            {
+              "label": "③ 쿠쿠 아이편한 큐브 4L — 저소음·스텐 완전분리",
+              "url": "https://link.coupang.com/a/jLPb78LFNA"
+            }
+          ]
+        }
+      ],
+      "note": "이 글은 직접 써 본 제품 후기가 아니라 제조사·판매처 공개 스펙 표기(방식·용량·소비전력·소음·수조 재질·세척 구조)를 정리한 비교입니다. 가격·재고는 시점에 따라 달라지므로 링크에서 확인하세요. 실제로 써 본 뒤 후기를 따로 덧붙이겠습니다."
     }
-  ]
+  ],
+  "tracking": {
+    "utm": {
+      "version": 1,
+      "base_url": "https://tjeon881-jpg.github.io/living-picks/",
+      "note": "프로필 링크 1곳에 붙이는 UTM 규칙. 게시 글 본문에는 링크를 넣지 않는다(정보 글 링크 0). build.py 가 이 허용목록으로 index.html 의 유입 추적 스크립트를 다시 만들고, 허용된 값만 읽어 브라우저 localStorage 에만 남긴다 — 외부 전송·쿠키·개인 식별 0.",
+      "allow": {
+        "utm_source": ["threads", "instagram"],
+        "utm_medium": ["social"],
+        "utm_campaign": ["winter-humidifier"],
+        "utm_content": ["cta-A", "cta-B", "cta-C"]
+      },
+      "link_rule": "프로필 링크는 한 번에 하나만 걸 수 있다. 출처는 utm_source(threads|instagram), CTA 변형은 utm_content(cta-A|cta-B|cta-C)로 나누고, 캠페인 값은 기간·니치 단위로만 쓴다(예: winter-humidifier). 예시 URL 은 허용목록 안의 값만 쓴다.",
+      "examples": [
+        "https://tjeon881-jpg.github.io/living-picks/?utm_source=threads&utm_medium=social&utm_campaign=winter-humidifier&utm_content=cta-A",
+        "https://tjeon881-jpg.github.io/living-picks/?utm_source=threads&utm_medium=social&utm_campaign=winter-humidifier&utm_content=cta-B",
+        "https://tjeon881-jpg.github.io/living-picks/?utm_source=threads&utm_medium=social&utm_campaign=winter-humidifier&utm_content=cta-C",
+        "https://tjeon881-jpg.github.io/living-picks/?utm_source=instagram&utm_medium=social&utm_campaign=winter-humidifier&utm_content=cta-A",
+        "https://tjeon881-jpg.github.io/living-picks/?utm_source=instagram&utm_medium=social&utm_campaign=winter-humidifier&utm_content=cta-B",
+        "https://tjeon881-jpg.github.io/living-picks/?utm_source=instagram&utm_medium=social&utm_campaign=winter-humidifier&utm_content=cta-C"
+      ]
+    }
+  }
 }

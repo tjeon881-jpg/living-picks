@@ -18,6 +18,13 @@ GitHub Pages 로 서비스되며, 인스타그램 프로필 링크와 쿠팡 파
 - 판매가는 글에도 쓰지 않습니다. 상품 링크는 검수 5문항 통과분만(오늘은 0개 — 글에는 링크 없음).
 - 이 스펙·비교 원고는 **네이버 블로그에 올리지 않습니다**(비체험 원고 미노출 기준). 살림픽·스레드 전용입니다.
 
+## 프로필 링크 번호 매칭 — `[1번]` (2026-12-27 추가)
+
+- `guides.json` 글에 `"link_no": 1` 을 주면 목록 칩과 글 머리(kicker)에 **`[1번]`** 이 붙는다 — 스레드 CTA "프로필 링크 [1번]"과 1:1. 현재 **G4 가습기 3방식 비교 글 = `[1번]`**.
+- `blocks` 의 `links` 종류: `{"kind":"links","title":"…","items":[{"label":"…","url":"https://link.coupang.com/…"}]}` → 링크 카드 + `광고` 라벨 + `rel="sponsored nofollow noopener"` 자동. URL 이 `link.coupang.com` 이 아니면 빌드가 멈춘다.
+- `link_no` 는 열린 글끼리 중복 불가(1 이상의 정수). 검사: `python3 -m pytest test_build_linkno.py test_build_utm.py -q`.
+- 현재 `[1번]` 링크 3개는 2026-12-25 대표님 확인·발급 단축 링크(`jLPayEMJrM`·`jLPdbUVRKu`·`jLPb78LFNA`) 그대로다. 판매가는 글에 쓰지 않는다.
+
 ## 반드시 지킬 것
 
 - 페이지 최상단의 **공정위 대가성 표기**는 삭제하지 않습니다.
